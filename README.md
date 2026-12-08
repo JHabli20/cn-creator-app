@@ -1,87 +1,117 @@
-# CN Creator App
-
-A multi-agency management app for TikTok LIVE agencies, live on iOS and Android. I designed, built and ship it at Devign LLC.
-
-**At a glance**
-
-- **What it is:** one app where agency owners, agents and creators share a private workspace for the roster, pay rules, rewards, targets and monthly results.
-- **Who uses it:** agency owners and staff, agents (who see only their own creators), and creators who join an existing agency.
-- **Reach:** rolled out to 30+ agencies across 10+ TikTok regions, not only MENA, live since August 2026. 27 app languages.
-- **Stack:** React Native with Expo, TypeScript, Laravel 12, MariaDB, Redis, Docker, and a React web console.
-- **Links:** [Website](https://creatorapp.devignlb.com/) | [App Store](https://apps.apple.com/app/id6797711295) | [Google Play](https://play.google.com/store/apps/details?id=com.devignlb.creatorplatform)
-
-![Short demo of the app](hero/hero.gif)
-
-<p>
-<img src="screens/01-month-standing.png" width="23%" alt="screen 1">
-<img src="screens/02-level-progress.png" width="23%" alt="screen 2">
-<img src="screens/05-roster.png" width="23%" alt="screen 3">
-<img src="screens/06-operations.png" width="23%" alt="screen 4">
+<p align="center">
+  <img src="assets/banner.svg" alt="CN Creator App" width="100%">
 </p>
 
-Screenshots are from the public store listing and website. All data shown is demo data.
+<p align="center">
+  <a href="https://creatorapp.devignlb.com/"><img src="https://img.shields.io/badge/Website-creatorapp.devignlb.com-0F766E?style=for-the-badge" alt="Website"></a>
+  <a href="https://apps.apple.com/app/id6797711295"><img src="https://img.shields.io/badge/App_Store-v1.2.1-111827?style=for-the-badge&logo=apple&logoColor=white" alt="App Store"></a>
+  <a href="https://play.google.com/store/apps/details?id=com.devignlb.creatorplatform"><img src="https://img.shields.io/badge/Google_Play-live-3DDC84?style=for-the-badge&logo=googleplay&logoColor=white" alt="Google Play"></a>
+</p>
 
-## What I built
+<p align="center">
+  <img src="https://img.shields.io/badge/React_Native-20232A?style=flat-square&logo=react&logoColor=61DAFB" alt="React Native">
+  <img src="https://img.shields.io/badge/Expo-000020?style=flat-square&logo=expo&logoColor=white" alt="Expo">
+  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript">
+  <img src="https://img.shields.io/badge/Laravel_12-FF2D20?style=flat-square&logo=laravel&logoColor=white" alt="Laravel 12">
+  <img src="https://img.shields.io/badge/MariaDB-003545?style=flat-square&logo=mariadb&logoColor=white" alt="MariaDB">
+  <img src="https://img.shields.io/badge/Redis-DC382D?style=flat-square&logo=redis&logoColor=white" alt="Redis">
+  <img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker">
+</p>
 
-- Roster with each creator's monthly diamonds, valid days, LIVE hours and level.
-- Pay rules by level or by diamonds, with a formula builder, a preview, per-creator overrides and a payout ledger. The app shows figures only; it never pays anyone.
-- Levels, targets and diamond tiers, with the exact days and hours left to the next level for each creator.
-- Roles and agent books: staff roles, and agents who see only the creators assigned to them.
+One app where a TikTok LIVE agency keeps its roster, pay rules, rewards, targets and monthly results. Owners, agents and creators each get their own view of the same private workspace. I designed it, built it and ship it at Devign LLC.
+
+> [!NOTE]
+> The source is private because it is client work. This page covers what the product does and how I build and release it.
+
+<table align="center">
+  <tr>
+    <td align="center"><b>30+</b><br>agencies</td>
+    <td align="center"><b>10+</b><br>TikTok regions</td>
+    <td align="center"><b>27</b><br>app languages</td>
+    <td align="center"><b>iOS + Android</b><br>live since August 2026</td>
+  </tr>
+</table>
+
+<p align="center">
+  <img src="hero/hero.gif" width="260" alt="Short walkthrough of the app">
+</p>
+
+<p align="center">
+  <img src="screens/01-month-standing.webp" width="23%" alt="A creator's month: diamonds, valid days and LIVE hours">
+  <img src="screens/02-level-progress.webp" width="23%" alt="Progress to the next level">
+  <img src="screens/05-roster.webp" width="23%" alt="Agency roster">
+  <img src="screens/06-operations.webp" width="23%" alt="Operations view">
+</p>
+
+<p align="center"><sub>Screens from the public store listing and website. All data is demo data.</sub></p>
+
+## What it does
+
+- Shows the roster with each creator's monthly diamonds, valid days, LIVE hours and level.
+- Pay rules by level or by diamonds, with a formula builder, a live preview, per-creator overrides and a payout ledger. The app only shows figures. It never pays anyone.
+- Levels, targets and diamond tiers, with the exact days and hours each creator still needs for the next level.
+- Staff roles, plus agents who only see the creators assigned to them.
 - Invitations by link, agency code or TikTok sign-in, with an approval queue.
 - Announcements, events, boosts, PK match requests, referrals and a leaderboard.
 - Points rewards (an in-app unit with no cash value), lessons, spreadsheet import and CSV export.
-- Pro and Elite plans with free-trial handling, extra agent seats and extra regions as add-ons.
-- Account tools: sessions, support contact and permanent account deletion inside the app.
+- Pro and Elite plans with free trials, extra agent seats and extra regions as add-ons.
 
-## Key technical decisions
+## How it is built
 
-- **One database per agency.** Each agency's data lives in its own database, which keeps each agency's data apart.
-- **Role-based access with agent books.** Owner, staff, agent and creator are different seats with different views. An agent's book limits them to the creators assigned to them.
-- **Billing across Apple, Google and Stripe.** Subscriptions can start in the App Store, on Google Play or on the web. The backend keeps one plan state per agency whichever store the purchase came from, so limits and add-ons work the same everywhere.
-- **Backstage data sync and imports.** Rosters and monthly figures come from the agency's own TikTok data, or from a spreadsheet when that is easier. Each workspace belongs to one TikTok region, so market rules stay separate.
-- **27 app languages and right-to-left Arabic.** A missing translation falls back to English line by line, so a screen is never blank. Messages the server sends, such as limit notices, are translated on the server too.
-- **Privacy and account deletion.** No ads, no public creator directory and no cross-app tracking. Usage records have a stated retention period that a scheduled job enforces.
-- **Tests on a real database.** The backend suite runs against MariaDB, not an in-memory stand-in, because tenant databases and generated columns only behave the same way on the real engine.
+```mermaid
+flowchart LR
+  subgraph clients [Clients]
+    A["Mobile app<br/>React Native + Expo"]
+    B["Web console<br/>React"]
+  end
+  A --> API
+  B --> API
+  API["Laravel 12 API<br/>role-based access"]
+  API --> DB[("MariaDB<br/>one database per agency")]
+  API --> R[("Redis")]
+  API --> BILL["Billing<br/>Apple, Google, Stripe"]
+  API --> SYNC["Roster and monthly figures<br/>TikTok data or spreadsheet"]
+  API --> AI["Opt-in AI features<br/>with spend limits"]
 
-## How I ship safely
+  classDef client fill:#DBEAFE,stroke:#3B82F6,color:#0B1220
+  classDef core fill:#DCFCE7,stroke:#22C55E,color:#0B1220
+  classDef data fill:#FEF3C7,stroke:#D97706,color:#0B1220
+  classDef ai fill:#F3E8FF,stroke:#A855F7,color:#0B1220
+  class A,B client
+  class API core
+  class DB,R,BILL,SYNC data
+  class AI ai
+```
 
-- **Store releases.** iOS builds go to TestFlight first. Android builds go out through Google Play. Both platforms are checked before a release counts as done.
-- **Testing channel first.** Every change goes to a testing update channel and is tried on a real phone. It reaches the production channel only after an explicit go-ahead, because a production update reaches every phone within minutes.
-- **Over-the-air updates by lane.** Each runtime version is its own lane. I publish to every lane that is in use, on iOS and on Android, then ask the update server what a phone on each lane would receive.
-- **A rollback plan for every release.** Over-the-air updates keep the previous update ready to republish. Server changes are made with a backup of what they replace and a rollback script written before the release.
-- **Release checks.** One script runs the backend, console and mobile checks for the files a change touches. There is no hosted CI, so the script runs by hand before every release.
+A few decisions that shaped it:
+
+- **One database per agency.** Each agency's data lives in its own database, so agencies never share tables.
+- **Roles and agent books.** Owner, staff, agent and creator are different seats with different views. An agent's book limits them to the creators assigned to them.
+- **One plan state across three billing systems.** A subscription can start in the App Store, on Google Play or on the web. The backend keeps a single plan state per agency, so limits and add-ons behave the same everywhere.
+- **Each workspace belongs to one TikTok region,** so market rules stay separate. Rosters and monthly figures come from the agency's own TikTok data, or from a spreadsheet when that is easier.
+- **27 languages and right-to-left Arabic.** A missing translation falls back to English line by line, so a screen is never blank. Messages the server sends, like limit notices, are translated on the server too.
+- **Tests on a real database.** The backend suite runs against MariaDB instead of an in-memory stand-in, because tenant databases and generated columns only behave the same way on the real engine.
+- **Usage records have a stated retention period** that a scheduled job enforces. No ads, no public creator directory, no cross-app tracking.
+
+## How I ship it
+
+- iOS builds go to TestFlight first, Android builds go out through Google Play, and a release is only done when both are checked.
+- Every change goes to a testing update channel and gets tried on a real phone. It reaches production only after an explicit go-ahead, because a production update reaches every phone within minutes.
+- Each runtime version is its own update lane. I publish to every lane in use, on both platforms, then ask the update server what a phone on each lane would receive.
+- Every release has a way back: over-the-air updates keep the previous update ready to republish, and server changes are made with a backup and a rollback script written beforehand.
+- One script runs the backend, console and mobile checks for the files a change touches, before every release.
 
 ## AI features
 
-All AI features are optional and sit behind a consent screen. "Not now" turns nothing on.
+All of them are optional and sit behind a consent screen, and "Not now" turns nothing on.
 
-- **AI setup assistant:** turns rules written in plain words into pay rules.
-- **AI coach** for agencies and creators.
-- **Automated creator reports**, weekly and monthly.
-- **AI design assistant** for the agency logo and colours.
+- An AI setup assistant that turns pay rules written in plain words into real pay rules.
+- An AI coach for agencies and creators.
+- Automated weekly and monthly creator reports.
+- An AI design assistant for the agency logo and colours.
 
-Some of these are part of the Elite plan.
+Some of these are part of the Elite plan. Spending is capped by a daily and monthly limit across the platform, daily limits per agency and weekly action limits for staff. Every feature has an off switch, and a refused request comes back with a clear message in the user's language.
 
-Guardrails: a daily and monthly spending limit across the platform, per-agency daily limits, weekly action limits for staff, and an off switch for every feature. A refused request comes back with a clear message in the user's language. The AI model provider varies by app.
-
-## Links
-
-| | |
-|---|---|
-| Website | https://creatorapp.devignlb.com/ |
-| App Store | https://apps.apple.com/app/id6797711295 (current iOS version 1.2.1) |
-| Google Play | https://play.google.com/store/apps/details?id=com.devignlb.creatorplatform |
-
-## What I'd do next
-
-- Add Android screenshots. The images here come from the iPhone store listing.
-- Refresh the screenshots, since the Home screen design changed after they were taken.
-- Add more automated checks on a real device for the screens shown at launch.
-
-Not affiliated with TikTok or ByteDance.
-
-## Contact
-
-[Jad Habli on LinkedIn](https://www.linkedin.com/in/jad-habli/)
-
-Case study only, source code is private.
+<p align="center">
+  <sub>Built by <a href="https://www.linkedin.com/in/jad-habli/">Jad Habli</a> · <a href="https://github.com/JHabli20">More work</a></sub>
+</p>
