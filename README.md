@@ -8,15 +8,7 @@
   <a href="https://play.google.com/store/apps/details?id=com.devignlb.creatorplatform"><img src="https://img.shields.io/badge/Google_Play-live-3DDC84?style=for-the-badge&logo=googleplay&logoColor=white" alt="Google Play"></a>
 </p>
 
-<p align="center">
-  <img src="https://img.shields.io/badge/React_Native-20232A?style=flat-square&logo=react&logoColor=61DAFB" alt="React Native">
-  <img src="https://img.shields.io/badge/Expo-000020?style=flat-square&logo=expo&logoColor=white" alt="Expo">
-  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript">
-  <img src="https://img.shields.io/badge/Laravel_12-FF2D20?style=flat-square&logo=laravel&logoColor=white" alt="Laravel 12">
-  <img src="https://img.shields.io/badge/MariaDB-003545?style=flat-square&logo=mariadb&logoColor=white" alt="MariaDB">
-  <img src="https://img.shields.io/badge/Redis-DC382D?style=flat-square&logo=redis&logoColor=white" alt="Redis">
-  <img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker">
-</p>
+<p align="center"><sub>Built with React Native · Expo · TypeScript · Laravel 12 · MariaDB · Redis · Docker</sub></p>
 
 One app where a TikTok LIVE agency keeps its roster, pay rules, rewards, targets and monthly results. Owners, agents and creators each get their own view of the same private workspace. I designed it, built it and ship it at Devign LLC.
 
